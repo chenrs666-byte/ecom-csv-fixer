@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify product CSV import error checklist</title>
+<meta name="description" content="Nine errors that make Shopify reject a product CSV — and the exact fix for each. A quick checklist to run through before every import.">
+<style>
+  :root { color-scheme: light dark; --fg:#1a1a1a; --muted:#5b5b5b; --bg:#fbfbf8; --card:#ffffff; --line:#e4e2da; --accent:#0f6b4f; --code:#f2f0e8; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#ececec; --muted:#a3a39d; --bg:#141414; --card:#1c1c1c; --line:#2e2e2e; --accent:#5ec49b; --code:#262626; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  .eyebrow { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 8px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .lede { color: var(--muted); font-size: 17px; margin: 0 0 32px; }
+  ol { list-style: none; padding: 0; margin: 0 0 36px; counter-reset: item; }
+  li { counter-increment: item; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px 16px 56px; position: relative; margin-bottom: 12px; }
+  li::before { content: counter(item); position: absolute; left: 16px; top: 16px; width: 26px; height: 26px; border-radius: 50%; background: var(--code); color: var(--accent); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  li h2 { font-size: 16px; margin: 0 0 4px; }
+  li p { margin: 0; color: var(--muted); font-size: 15px; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; font-size: 13.5px; }
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .cta { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px; margin-bottom: 32px; }
+  .cta h2 { margin: 0 0 6px; font-size: 18px; }
+  .cta p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+  .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; font-size: 15px; }
+  @media (prefers-color-scheme: dark) { .btn { color: #0d1f18; } }
+  footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Checklist</p>
+  <h1>Shopify product CSV import error checklist</h1>
+  <p class="lede">Shopify's product importer is strict. Run through these nine checks before you upload a CSV — each one is a real reason an import fails or silently skips products.</p>
+
+  <ol>
+    <li>
+      <h2>Every row has a Handle</h2>
+      <p>The <code>Handle</code> column is the product's URL slug. Rows without one are skipped or produce a blank URL. Use lowercase words separated by hyphens, and keep it unique per product.</p>
+    </li>
+    <li>
+      <h2>No two products share a Handle</h2>
+      <p>Rows with the same Handle are treated as one product. Multiple variants of a product must share the Handle but differ by <code>Title</code> and the option columns — two separate products must never reuse the same Handle.</p>
+    </li>
+    <li>
+      <h2>SKUs are unique per variant</h2>
+      <p>A duplicate <code>SKU</code> across rows makes Shopify reject the file or overwrite inventory. Leave SKU blank if you don't use them, otherwise make every value distinct.</p>
+    </li>
+    <li>
+      <h2>Price is a plain number</h2>
+      <p><code>Price</code> and <code>Compare At Price</code> must be numbers like <code>19.99</code> — no <code>$</code>, <code>¥</code>, thousand separators or spaces. Use a dot as the decimal point.</p>
+    </li>
+    <li>
+      <h2>Option names are set on the first row</h2>
+      <p>If a product has variants, <code>Option1 Name</code> must be filled on the product's first row (for example <code>Size</code>), and <code>Option1 Value</code> on every variant row.</p>
+    </li>
+    <li>
+      <h2>No variant rows without options</h2>
+      <p>A row with option values but no option name (or the reverse) fails to import. Every extra variant row needs at least one option name and value pair that differs from the first row.</p>
+    </li>
+    <li>
+      <h2>Image URLs are full URLs</h2>
+      <p><code>Image Src</code> must start with <code>http://</code> or <code>https://</code> — a relative path or a local file name won't be fetched. Extra images use <code>Image Position</code> and the same full-URL rule.</p>
+    </li>
+    <li>
+      <h2>One barcode column, consistent values</h2>
+      <p>Modern exports use <code>Barcode</code>. Mixing <code>Barcode</code> and the older <code>Barcodes</code> columns in one file, or putting several codes in one cell, causes rows to fail validation.</p>
+    </li>
+    <li>
+      <h2>Fulfillment Service is set correctly</h2>
+      <p>Leave <code>Fulfillment Service</code> as <code>manual</code> for stock you ship yourself. Any other value must match a fulfillment service already installed on the store, otherwise the row is rejected.</p>
+    </li>
+  </ol>
+
+  <div class="cta">
+    <h2>Don't want to check by hand?</h2>
+    <p>Ecom CSV Fixer runs these checks and 60+ more in your browser — it shows the exact row and column, explains the rule, and your file never leaves your device. Free for files up to 100 rows.</p>
+    <a class="btn" href="https://ecomcsvfixer.com/fix">Check a Shopify CSV free →</a>
+  </div>
+
+  <footer>
+    More guides: <a href="https://ecomcsvfixer.com/shopify-csv-import-errors">Shopify CSV import errors</a> · <a href="https://ecomcsvfixer.com/shopify-csv-format">Shopify CSV file format</a> · <a href="https://ecomcsvfixer.com/shopify-product-csv-template">Product CSV template</a> · <a href="https://ecomcsvfixer.com">ecomcsvfixer.com</a>
+  </footer>
+</main>
+</body>
+</html>
